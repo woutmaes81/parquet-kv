@@ -6,3 +6,6 @@ services:
     environment:
       POSTGRES_PASSWORD: dev
     restart: unless-stopped
+healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 10s
